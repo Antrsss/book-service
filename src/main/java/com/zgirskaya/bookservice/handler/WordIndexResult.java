@@ -1,4 +1,6 @@
 package com.zgirskaya.bookservice.handler;
 
-public class WordIndexResult {
-}
+public record WordIndexResult(
+        int totalWords,
+        int uniqueLemmas
+) {}

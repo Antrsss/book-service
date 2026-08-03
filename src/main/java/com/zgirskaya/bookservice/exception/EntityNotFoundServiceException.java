@@ -2,9 +2,9 @@ package com.zgirskaya.bookservice.exception;
 
 import org.springframework.http.HttpStatus;
 
-public class EntityNotFoundException extends AbstractException {
+public class EntityNotFoundServiceException extends AbstractServiceException {
 
-    public EntityNotFoundException(String message) {
+    public EntityNotFoundServiceException(String message) {
         super(message, HttpStatus.NOT_FOUND);
     }
 }

@@ -1,4 +1,8 @@
 package com.zgirskaya.bookservice.domain.dto;
 
-public class ChapterContentResponse {
-}
+public record ChapterContentResponse(
+        String chapterId,
+        Integer chapterOrder,
+        String title,
+        String content
+) {}

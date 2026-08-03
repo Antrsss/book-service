@@ -1,3 +1,40 @@
 spring:
   application:
     name: book-service
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  datasource:
+    hikari:
+      connection-timeout: 5000
+      initialization-fail-timeout: 1
+    url: jdbc:postgresql://bookapp-db.cjmws086wzsh.eu-central-1.rds.amazonaws.com:5432/bookapp
+    username: book_svc_user
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: book_service
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    default-schema: book_service
+    liquibase-schema: book_service
+  security:
+    oauth2:
+      resource-server:
+        jwt:
+          issuer-uri: https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_g4tKm6BzV
+
+aws:
+  region: eu-central-1
+  s3:
+    bucket: bookapp-book-storage
+  sqs:
+    book-processing-queue-url: https://sqs.eu-central-1.amazonaws.com/253571483543/bookapp-book-processing
+    book-events-queue-url: https://sqs.eu-central-1.amazonaws.com/253571483543/bookapp-book-events

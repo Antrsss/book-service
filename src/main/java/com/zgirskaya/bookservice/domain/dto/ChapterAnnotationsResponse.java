@@ -1,4 +1,8 @@
 package com.zgirskaya.bookservice.domain.dto;
 
-public class ChapterAnnotationsResponse {
-}
+import java.util.List;
+
+public record ChapterAnnotationsResponse(
+        String chapterId,
+        List<OccurrenceDto> occurrenceDtoList
+) {}

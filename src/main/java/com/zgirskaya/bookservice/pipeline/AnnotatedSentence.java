@@ -1,4 +1,9 @@
 package com.zgirskaya.bookservice.pipeline;
 
-public class AnnotatedSentence {
-}
+import java.util.List;
+
+public record AnnotatedSentence(
+        int index,
+        String sentence,
+        List<AnnotatedToken> tokens
+) {}

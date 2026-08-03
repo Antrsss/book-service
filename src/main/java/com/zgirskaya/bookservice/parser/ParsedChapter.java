@@ -1,4 +1,7 @@
 package com.zgirskaya.bookservice.parser;
 
-public class ParsedChapter {
-}
+public record ParsedChapter(
+        int order,
+        String title,
+        String text
+) {}

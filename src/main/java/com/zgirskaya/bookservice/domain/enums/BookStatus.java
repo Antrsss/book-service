@@ -1,4 +1,3 @@
 package com.zgirskaya.bookservice.domain.enums;
 
-public class Enums {
-}
+public enum BookStatus { UPLOADED, PROCESSING, READY, FAILED }

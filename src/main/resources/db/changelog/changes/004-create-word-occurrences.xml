@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="004-create-word-occurrences-table" author="zgirskaya">
+        <createTable tableName="word_occurrences" schemaName="book_service">
+            <column name="id" type="VARCHAR(36)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="book_id" type="VARCHAR(36)">
+                <constraints foreignKeyName="fk_occurrences_book"
+                             referencedTableName="books"
+                             referencedTableSchemaName="book_service"
+                             referencedColumnNames="id"/>
+            </column>
+            <column name="chapter_id" type="VARCHAR(36)">
+                <constraints foreignKeyName="fk_occurrences_chapter"
+                             referencedTableName="chapters"
+                             referencedTableSchemaName="book_service"
+                             referencedColumnNames="id"/>
+            </column>
+            <column name="word_id" type="VARCHAR(36)">
+                <constraints foreignKeyName="fk_occurrences_word"
+                             referencedTableName="words"
+                             referencedTableSchemaName="book_service"
+                             referencedColumnNames="id"/>
+            </column>
+            <column name="surface_form" type="VARCHAR(255)"/>
+            <column name="sentence_index" type="INT"/>
+            <column name="start_offset" type="INT"/>
+            <column name="end_offset" type="INT"/>
+            <column name="created_at" type="TIMESTAMP"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+        </createTable>
+
+        <!-- Indexes matching @Index annotations in entity -->
+        <createIndex schemaName="book_service" tableName="word_occurrences" indexName="idx_chapter_occurrences">
+            <column name="chapter_id"/>
+        </createIndex>
+        <createIndex schemaName="book_service" tableName="word_occurrences" indexName="idx_word_occurrences">
+            <column name="word_id"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

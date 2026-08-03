@@ -1,4 +1,10 @@
 package com.zgirskaya.bookservice.mapper;
 
-public class ChapterMapper {
+import com.zgirskaya.bookservice.domain.dto.ChapterResponse;
+import com.zgirskaya.bookservice.domain.entity.Chapter;
+import org.mapstruct.Mapper;
+
+@Mapper(componentModel = "spring")
+public interface ChapterMapper {
+    ChapterResponse toResponse(Chapter chapter);
 }

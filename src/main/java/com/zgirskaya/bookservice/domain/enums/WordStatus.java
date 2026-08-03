@@ -1,4 +1,3 @@
 package com.zgirskaya.bookservice.domain.enums;
 
-public class WordStatus {
-}
+public enum WordStatus { NEW, LEARNING, KNOWN }

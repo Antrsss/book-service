@@ -1,4 +1,10 @@
 package com.zgirskaya.bookservice.domain.dto;
 
-public class OccurrenceDto {
-}
+import com.zgirskaya.bookservice.domain.enums.WordStatus;
+
+public record OccurrenceDto(
+        Integer startOffset,
+        Integer endOffset,
+        String wordId,
+        WordStatus status
+) {}

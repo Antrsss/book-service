@@ -11,9 +11,7 @@
                 <constraints primaryKey="true" nullable="false"/>
             </column>
             <column name="user_id" type="VARCHAR(255)"/>
-            <column name="title" type="VARCHAR(255)">
-                <constraints nullable="false"/>
-            </column>
+            <column name="title" type="VARCHAR(255)"/>
             <column name="author" type="VARCHAR(255)"/>
             <column name="language" type="VARCHAR(50)"/>
             <column name="status" type="VARCHAR(50)"/>

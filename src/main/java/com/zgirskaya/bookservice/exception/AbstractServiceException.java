@@ -1,12 +1,14 @@
 package com.zgirskaya.bookservice.exception;
 
+import lombok.Getter;
 import org.springframework.http.HttpStatus;
 
-public class AbstractException extends Exception {
+@Getter
+public class AbstractServiceException extends Exception {
 
     private final HttpStatus httpStatus;
 
-    public AbstractException(String message, HttpStatus httpStatus) {
+    public AbstractServiceException(String message, HttpStatus httpStatus) {
         super(message);
         this.httpStatus = httpStatus;
     }
