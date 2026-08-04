@@ -8,7 +8,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import software.amazon.awssdk.services.sqs.SqsClient;
-import software.amazon.awssdk.services.sqs.model.GetQueueUrlRequest;
 import software.amazon.awssdk.services.sqs.model.MessageAttributeValue;
 import software.amazon.awssdk.services.sqs.model.SendMessageRequest;
 
@@ -42,8 +41,10 @@ public class BookEventPublisher {
         sendToQueue(bookEventsQueueUrl, event, BookEventType.BOOK_PROCESSED);
     }
 
-    private void sendToQueue(String queueUrl, Object event, BookEventType type) {
+    private void sendToQueue(String rawQueueUrl, Object event, BookEventType type) {
+        String targetUrl = rawQueueUrl != null ? rawQueueUrl.trim() : "";
         String body;
+
         try {
             body = objectMapper.writeValueAsString(event);
         } catch (Exception e) {
@@ -52,17 +53,8 @@ public class BookEventPublisher {
         }
 
         try {
-            // Extract pure queue name from full URL (e.g., "bookapp-book-events")
-            String cleanUrl = queueUrl.trim();
-            String queueName = cleanUrl.substring(cleanUrl.lastIndexOf('/') + 1);
-
-            // Fetch the canonical SQS endpoint directly from AWS
-            String resolvedUrl = sqsClient.getQueueUrl(GetQueueUrlRequest.builder()
-                    .queueName(queueName)
-                    .build()).queueUrl();
-
-            sqsClient.sendMessage(SendMessageRequest.builder()
-                    .queueUrl(resolvedUrl)
+            SendMessageRequest request = SendMessageRequest.builder()
+                    .queueUrl(targetUrl)
                     .messageBody(body)
                     .messageAttributes(Map.of(
                             "eventType", MessageAttributeValue.builder()
@@ -70,11 +62,12 @@ public class BookEventPublisher {
                                     .stringValue(type.name())
                                     .build()
                     ))
-                    .build());
+                    .build();
 
-            log.info("Successfully published {} event for book to SQS queue {}: {}", type, resolvedUrl, body);
+            sqsClient.sendMessage(request);
+            log.info("Successfully published {} event for book to SQS queue {}: {}", type, targetUrl, body);
         } catch (Exception e) {
-            log.error("Failed to send SQS message to {}: {}", queueUrl, e.getMessage(), e);
+            log.error("Failed to send SQS message to {}: {}", targetUrl, e.getMessage(), e);
             throw new RuntimeException("Failed to send SQS event", e);
         }
     }

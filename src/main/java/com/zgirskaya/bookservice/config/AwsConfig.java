@@ -14,9 +14,6 @@ import software.amazon.awssdk.services.sqs.SqsClient;
 @Configuration
 public class AwsConfig {
 
-    @Value("${aws.region}")
-    private String region;
-
     @Bean
     public ObjectMapper objectMapper() {
         ObjectMapper mapper = new ObjectMapper();
@@ -28,7 +25,7 @@ public class AwsConfig {
     @Bean
     public S3Client s3Client() {
         return S3Client.builder()
-                .region(Region.of(region))
+                .region(Region.EU_CENTRAL_1)
                 .credentialsProvider(DefaultCredentialsProvider.create())
                 .build();
     }
@@ -36,7 +33,7 @@ public class AwsConfig {
     @Bean
     public SqsClient sqsClient() {
         return SqsClient.builder()
-                .region(Region.of(region))
+                .region(Region.EU_CENTRAL_1)
                 .credentialsProvider(DefaultCredentialsProvider.create())
                 .build();
     }

@@ -32,7 +32,6 @@ spring:
           issuer-uri: https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_g4tKm6BzV
 
 aws:
-  region: eu-central-1
   s3:
     bucket: bookapp-book-storage
   sqs:
